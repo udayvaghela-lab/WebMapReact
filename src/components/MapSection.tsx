@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { GoogleMap, Marker, InfoWindow } from '@react-google-maps/api';
+import { GoogleMap, Marker, InfoWindow, useJsApiLoader } from '@react-google-maps/api';
 import './MapSection.css';
 
 // Girnar location coordinates
@@ -42,69 +42,23 @@ const mapOptions = {
 };
 
 const MapSection: React.FC = () => {
-  const [map, setMap] = useState<google.maps.Map | null>(null);
-  const [selectedMarker, setSelectedMarker] = useState<number | null>(null);
 
-  const onLoad = useCallback((map: google.maps.Map) => {
-    setMap(map);
-    console.log('Google Map loaded successfully with @react-google-maps/api');
-  }, []);
 
-  const onUnmount = useCallback(() => {
-    setMap(null);
-  }, []);
+  const { isLoaded } = useJsApiLoader({
+    googleMapsApiKey: 'AIzaSyAIysssd0f9bMelbkQRVfhSCjbq8lTw-98',
+  });
 
-  const centerOnGirnar = () => {
-    if (map) {
-      map.setCenter(girnarLocation);
-      map.setZoom(13);
-    }
-  };
+  if (!isLoaded) {
+    return <div className="h-full w-full flex items-center justify-center">Loading...</div>;
+  }
 
   return (
     <section className="dashboard-section">
       <h2 className="section-title">Location Overview - Girnar</h2>
       <div className="map-container">
-        <GoogleMap
-          mapContainerStyle={mapContainerStyle}
-          center={girnarLocation}
-          zoom={13}
-          onLoad={onLoad}
-          onUnmount={onUnmount}
-          options={mapOptions}
-        >
-          {/* Render markers */}
-          {sampleMarkers.map((marker) => (
-            <Marker
-              key={marker.id}
-              position={marker.position}
-              title={marker.title}
-              onClick={() => setSelectedMarker(marker.id)}
-            />
-          ))}
-
-          {/* Render info window for selected marker */}
-          {selectedMarker && (
-            <InfoWindow
-              position={sampleMarkers.find(m => m.id === selectedMarker)?.position}
-              onCloseClick={() => setSelectedMarker(null)}
-            >
-              <div className="info-window">
-                <h3 className="info-title">
-                  {sampleMarkers.find(m => m.id === selectedMarker)?.title}
-                </h3>
-                <p className="info-description">
-                  {sampleMarkers.find(m => m.id === selectedMarker)?.description}
-                </p>
-              </div>
-            </InfoWindow>
-          )}
+        <GoogleMap mapContainerStyle={mapContainerStyle} zoom={10}>
+          <Marker draggable={true} position={sampleMarkers[0].position} />
         </GoogleMap>
-
-        {/* Custom control button */}
-        <button className="center-button" onClick={centerOnGirnar}>
-          📍 Center on Girnar
-        </button>
       </div>
     </section>
   );
