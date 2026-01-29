@@ -4,7 +4,7 @@ import Dashboard from './components/Dashboard';
 import './App.css';
 
 // Google Maps API configuration
-const GOOGLE_MAPS_API_KEY = 'YOUR_WEB_API_KEY_HERE'; // Replace with your web API key
+const GOOGLE_MAPS_API_KEY = 'AIzaSyAIysssd0f9bMelbkQRVfhSCjbq8lTw-98'; // Your Android API key
 const GOOGLE_MAPS_LIBRARIES: ("places" | "geometry" | "drawing" | "visualization")[] = ['places'];
 
 function App() {
